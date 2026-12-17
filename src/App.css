@@ -1,0 +1,111 @@
+/*
+Define los estilos generales de la estructura de la aplicación Peruvian Restobar.
+
+Responsabilidades:
+
+- Contenedores principales.
+- Distribución general del contenido.
+- Espaciados globales.
+- Anchos máximos.
+- Márgenes generales.
+- Adaptación responsive.
+- Transiciones suaves y discretas cuando corresponda.
+
+Mantén una apariencia limpia y espaciosa.
+
+Evita que el contenido quede demasiado pegado a los bordes de la pantalla.
+
+No dupliques los estilos globales definidos en index.css ni los estilos específicos de los componentes.
+*/
+
+/* Contenedor principal de los paneles */
+.contenedor {
+    width: 100%;
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) 6rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 2.75rem);
+    align-items: start;
+}
+
+/* Secciones que muestran tarjetas en columnas adaptables */
+.seccion-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+.seccion-tarjetas > h2,
+.seccion-tarjetas > p {
+    grid-column: 1 / -1;
+}
+
+.seccion-tarjetas > h2 {
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--line);
+}
+
+/* Avisos en tiempo real. Los colores iniciales están escritos en línea
+   en Mozo.jsx y Cocinero.jsx, por eso se requiere !important. */
+.avisos {
+    width: 22rem;
+}
+
+.aviso {
+    padding: .5rem .5rem .5rem 1rem !important;
+    border-color: var(--cream) !important;
+    border-left-color: var(--red) !important;
+    border-radius: var(--radio) !important;
+    background: var(--cream) !important;
+    box-shadow: 0 8px 24px rgba(23, 21, 20, .6) !important;
+    color: var(--ink) !important;
+    font-weight: 500;
+}
+
+.aviso button {
+    flex: none;
+    width: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0;
+    border-color: transparent;
+    color: var(--ink);
+    font-size: 1.25rem;
+}
+
+.aviso button:hover:not(:disabled) {
+    border-color: var(--ink);
+}
+
+.aviso button:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: -2px;
+}
+
+/* Transiciones discretas */
+@media (prefers-reduced-motion: no-preference) {
+    button,
+    input,
+    select {
+        transition: background-color .18s ease, border-color .18s ease;
+    }
+
+    .aviso {
+        animation: aparecer-aviso .22s ease-out;
+    }
+
+    @keyframes aparecer-aviso {
+        from {
+            opacity: 0;
+            transform: translateY(.5rem);
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .avisos {
+        left: 16px;
+        width: auto;
+    }
+}

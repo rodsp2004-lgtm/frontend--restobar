@@ -1,0 +1,177 @@
+/*
+Diseña el panel del cocinero de Peruvian Restobar.
+
+Debe transmitir organización, rapidez y claridad.
+
+Elementos que debes estilizar:
+
+- Título principal.
+- Sección de pedidos pendientes de aceptación.
+- Sección de pedidos en preparación.
+- Sección de pedidos finalizados del día.
+- Tarjetas de pedidos.
+- Tablas de pedidos finalizados.
+- Botones de aceptar pedido.
+- Botones de finalizar preparación.
+- Botones para ver detalles.
+- Mensajes de éxito y error.
+- Notificaciones visuales.
+
+Diseño:
+
+- Fondo oscuro.
+- Tarjetas color carbón.
+- Títulos en crema.
+- Acentos rojo vino.
+- Bordes discretos.
+- Botones claramente diferenciados.
+- Información de mesa, mozo y platos fácil de identificar.
+
+Los pedidos pendientes deben distinguirse visualmente de los que están en preparación, sin introducir colores fuera de la paleta establecida.
+
+Prioriza la rapidez de lectura y la facilidad de uso.
+
+No modificar la lógica de Cocinero.jsx.
+*/
+
+.panel-cocinero > h1,
+.panel-cocinero > .mensaje,
+.seccion-finalizados {
+    grid-column: 1 / -1;
+}
+
+/* Pendientes: contorno crema, a la espera de ser aceptados */
+.seccion-pendientes > h2 {
+    border-bottom: 2px solid var(--cream);
+}
+
+.seccion-pendientes article {
+    border-top: 3px solid var(--cream);
+}
+
+/* En preparación: cabecera rojo vino */
+.seccion-preparacion > h2 {
+    border-bottom: 2px solid var(--red);
+}
+
+.seccion-preparacion article {
+    border-color: var(--panel2);
+}
+
+.seccion-preparacion article > h3 {
+    background: var(--panel2);
+}
+
+.seccion-preparacion article strong {
+    border-color: var(--red);
+    background: var(--red);
+}
+
+/* Los platos son lo primero que necesita leer cocina */
+.panel-cocinero article li {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+/* Pedidos finalizados */
+.seccion-finalizados {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: clamp(1.125rem, 3vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radio-panel);
+    background: var(--panel);
+}
+
+.tabla-finalizados td:first-child {
+    font-weight: 700;
+}
+
+.tabla-finalizados td:nth-child(3) {
+    overflow-wrap: anywhere;
+}
+
+.tabla-finalizados th:last-child,
+.tabla-finalizados td:last-child {
+    text-align: right;
+}
+
+.btn-detalle {
+    min-height: 2.5rem;
+    padding: .375rem .875rem;
+    font-size: .875rem;
+}
+
+@media (min-width: 1000px) {
+    .panel-cocinero {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Con un detalle abierto, se muestra al lado de la tabla */
+    .panel-cocinero:has(.seccion-detalle) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .panel-cocinero:has(.seccion-detalle) > .seccion-pendientes,
+    .panel-cocinero:has(.seccion-detalle) > .seccion-preparacion {
+        grid-column: span 3;
+    }
+
+    .panel-cocinero:has(.seccion-detalle) > .seccion-finalizados {
+        grid-column: span 4;
+    }
+
+    .panel-cocinero > .seccion-detalle {
+        grid-column: span 2;
+    }
+}
+
+/* En celulares cada pedido finalizado se muestra como una ficha */
+@media (max-width: 640px) {
+    .tabla-finalizados,
+    .tabla-finalizados tbody {
+        display: block;
+    }
+
+    .tabla-finalizados thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .tabla-finalizados tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: .25rem 1rem;
+        padding: .875rem 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .tabla-finalizados td {
+        grid-column: 1;
+        padding: 0;
+        border: 0;
+    }
+
+    .tabla-finalizados td:nth-child(2)::before {
+        content: 'Mesa ';
+    }
+
+    .tabla-finalizados td:nth-child(3)::before {
+        content: 'Mozo: ';
+    }
+
+    .tabla-finalizados td:nth-child(2)::before,
+    .tabla-finalizados td:nth-child(3)::before {
+        color: var(--muted);
+    }
+
+    .tabla-finalizados td:last-child {
+        grid-row: 1 / 5;
+        grid-column: 2;
+        align-self: center;
+    }
+}

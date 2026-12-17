@@ -1,0 +1,92 @@
+/*
+Diseña una pantalla de inicio de sesión elegante para Peruvian Restobar.
+
+Características:
+
+- Fondo oscuro sofisticado.
+- Formulario centrado y visualmente equilibrado.
+- Tarjeta de inicio de sesión en color panel.
+- Nombre del restaurante destacado.
+- Títulos con Cormorant Garamond.
+- Campos de entrada con fondo oscuro y bordes sutiles.
+- Botón principal rojo vino.
+- Efectos hover discretos.
+- Mensajes de error claramente visibles.
+- Espaciado amplio y buena legibilidad.
+
+Debe transmitir profesionalismo y mantener una experiencia sencilla para el usuario.
+
+No modificar la autenticación ni el funcionamiento del formulario.
+*/
+
+.login {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 27rem);
+    align-content: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(2.5rem, 8vw, 4.5rem) clamp(1.75rem, 6vw, 4rem);
+}
+
+/* Marco fino, como el borde de una carta de restaurante */
+.login::before {
+    content: '';
+    position: absolute;
+    inset: clamp(.625rem, 2vw, 1.5rem);
+    border: 1px solid var(--line);
+    pointer-events: none;
+}
+
+.login-marca {
+    justify-self: center;
+    margin-bottom: 2.25rem;
+    font-size: clamp(2.75rem, 10vw, 5rem);
+    font-weight: 700;
+    line-height: .95;
+    text-align: center;
+}
+
+/* El subtítulo y el formulario forman una sola tarjeta */
+.login-titulo,
+.login-formulario {
+    position: relative;
+    padding-inline: clamp(1.25rem, 5vw, 2.25rem);
+    border: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.login-titulo {
+    padding-top: 2rem;
+    border-top: 3px solid var(--red);
+    border-bottom: 0;
+    border-radius: var(--radio-panel) var(--radio-panel) 0 0;
+}
+
+.login-formulario {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: -1px;
+    padding-top: 1.5rem;
+    padding-bottom: 2.25rem;
+    border-top: 0;
+    border-radius: 0 0 var(--radio-panel) var(--radio-panel);
+}
+
+.login-campo {
+    display: grid;
+    gap: .5rem;
+}
+
+.login-formulario .btn-principal {
+    min-height: 3.125rem;
+    margin-top: .5rem;
+}
+
+@media (min-width: 768px) {
+    .login-marca {
+        margin-inline: -8rem;
+        white-space: nowrap;
+    }
+}

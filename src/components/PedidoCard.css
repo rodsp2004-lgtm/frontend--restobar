@@ -1,0 +1,106 @@
+/*
+Diseña las tarjetas de pedidos utilizadas en Peruvian Restobar.
+
+Características:
+
+- Fondo color panel.
+- Bordes sutiles.
+- Esquinas ligeramente redondeadas.
+- Sombra suave y discreta.
+- Número de pedido destacado.
+- Información de mesa y mozo bien organizada.
+- Detalle de platos fácil de leer.
+- Cantidades y precios claramente visibles.
+- Separadores discretos.
+- Buena jerarquía visual.
+
+Las tarjetas deben mantener la misma identidad visual tanto en el panel del mozo como en el panel del cocinero.
+
+No modificar PedidoCard.jsx ni su funcionamiento.
+*/
+
+/* PedidoCard.jsx no tiene clases: se usa su estructura. Es el único
+   componente de la aplicación que utiliza <article>. */
+article {
+    display: flex;
+    flex-direction: column;
+    gap: .375rem;
+    min-width: 0;
+    padding: 0 1.125rem 1.125rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radio-panel);
+    background: var(--panel);
+    box-shadow: 0 4px 14px rgba(23, 21, 20, .5);
+}
+
+/* Número de pedido y mesa */
+article > h3 {
+    padding: .875rem 1.125rem;
+    margin: 0 -1.125rem .5rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--fuente-textos);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+}
+
+/* Fecha, estado y mozo */
+article > p {
+    color: var(--muted);
+    font-size: .9375rem;
+}
+
+article strong {
+    display: inline-block;
+    padding: .0625rem .5rem;
+    border: 1px solid var(--muted);
+    border-radius: var(--radio);
+    color: var(--cream);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+/* Platos */
+article ul {
+    padding: 0;
+    margin: .625rem 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+}
+
+article li {
+    padding: .5rem 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Total */
+article > ul + p {
+    padding-top: .375rem;
+    color: var(--cream);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* Acciones: siempre al pie de la tarjeta */
+article > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .625rem;
+    padding-top: .75rem;
+    margin-top: auto;
+}
+
+article > div:empty {
+    display: none;
+}
+
+article > div button {
+    flex: 1 1 auto;
+}

@@ -1,0 +1,263 @@
+/*Define la identidad visual global de Peruvian Restobar.
+
+Utiliza este archivo para establecer:
+
+- Variables CSS de toda la paleta de colores.
+- Importación de las tipografías Cormorant Garamond y DM Sans.
+- Estilos globales de body y html.
+- Configuración general de textos.
+- Estilos de selección de texto.
+- Comportamiento general de los elementos.
+- Configuración de fuentes y pesos tipográficos.
+
+Paleta obligatoria:
+
+--ground: #171514;
+--ink: #171514;
+--panel: #231F1D;
+--panel2: #93111B;
+--cream: #F8F3EF;
+--muted: #C9BFB8;
+--line: rgba(248,243,239,.2);
+--red: #B3171E;
+
+La apariencia debe ser cálida, elegante y sofisticada.
+
+No diseñes aquí componentes específicos. Este archivo debe establecer la base visual compartida por toda la aplicación.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import './App.css';
+
+:root {
+    /* Paleta */
+    --ground: #171514;
+    --ink: #171514;
+    --panel: #231F1D;
+    --panel2: #93111B;
+    --cream: #F8F3EF;
+    --muted: #C9BFB8;
+    --line: rgba(248, 243, 239, .2);
+    --red: #B3171E;
+
+    /* Tipografías */
+    --fuente-titulos: 'Cormorant Garamond', serif;
+    --fuente-textos: 'DM Sans', sans-serif;
+
+    /* Medidas compartidas */
+    --radio: 4px;
+    --radio-panel: 8px;
+
+    color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--ground);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--cream);
+    font-family: var(--fuente-textos);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--panel2);
+    color: var(--cream);
+}
+
+/* Textos */
+h1,
+h2,
+h3 {
+    margin: 0;
+    color: var(--cream);
+    font-family: var(--fuente-titulos);
+    font-variant-numeric: lining-nums;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    font-weight: 600;
+}
+
+h2 {
+    font-size: clamp(1.75rem, 4vw, 2.125rem);
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Formularios */
+label {
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 500;
+}
+
+button,
+input,
+select {
+    font-family: var(--fuente-textos);
+    font-size: 1rem;
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: .625rem .875rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radio);
+    background-color: var(--ground);
+    color: var(--cream);
+}
+
+input:hover,
+select:hover {
+    border-color: var(--muted);
+}
+
+select {
+    padding-right: 2.5rem;
+    appearance: none;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+        linear-gradient(-45deg, transparent 50%, var(--muted) 50%);
+    background-position:
+        right 1.25rem center,
+        right .9375rem center;
+    background-size: .3125rem .3125rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    text-overflow: ellipsis;
+}
+
+option {
+    background: var(--panel);
+    color: var(--cream);
+}
+
+/* Evitar el fondo propio del navegador al autocompletar */
+input:-webkit-autofill {
+    -webkit-text-fill-color: var(--cream);
+    box-shadow: inset 0 0 0 100vmax var(--ground);
+    caret-color: var(--cream);
+}
+
+/* Botones: estilo secundario por defecto */
+button {
+    min-height: 2.75rem;
+    padding: .625rem 1.125rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radio);
+    background: transparent;
+    color: var(--cream);
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    border-color: var(--cream);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.btn-principal {
+    border-color: var(--red);
+    background: var(--red);
+}
+
+.btn-principal:hover:not(:disabled) {
+    border-color: var(--panel2);
+    background: var(--panel2);
+}
+
+.btn-eliminar {
+    border-color: var(--red);
+}
+
+.btn-eliminar:hover:not(:disabled) {
+    border-color: var(--panel2);
+    background: var(--panel2);
+}
+
+:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 2px;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9375rem;
+    font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+    padding: .75rem .625rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+
+th {
+    color: var(--muted);
+    font-size: .8125rem;
+    font-weight: 600;
+}
+
+/* Mensajes */
+.mensaje {
+    padding: .75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radio);
+    font-weight: 500;
+}
+
+.mensaje-exito {
+    border-color: var(--cream);
+    background: var(--ground);
+}
+
+.mensaje-error {
+    border-color: var(--red);
+    border-left: 4px solid var(--cream);
+    background: var(--panel2);
+}
+
+.texto-vacio {
+    padding: 1.5rem 1rem;
+    border: 1px dashed var(--line);
+    border-radius: var(--radio-panel);
+    color: var(--muted);
+    text-align: center;
+}

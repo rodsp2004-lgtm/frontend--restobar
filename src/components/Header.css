@@ -1,0 +1,75 @@
+/*Diseña el encabezado de Peruvian Restobar con una apariencia elegante y profesional.
+
+Características:
+
+- Fondo oscuro.
+- Nombre Peruvian Restobar destacado con Cormorant Garamond.
+- Navegación limpia y ordenada.
+- Textos en color crema.
+- Detalles en rojo vino.
+- Botón de cerrar sesión claramente identificable.
+- Separadores sutiles.
+- Espaciado equilibrado.
+
+El encabezado debe transmitir la identidad de un restobar premium.
+
+Debe adaptarse correctamente a dispositivos móviles.
+
+Respeta el JSX y las funcionalidades actuales de Header.jsx.
+*/
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    gap: .75rem 1.5rem;
+    padding-block: 1rem;
+    padding-inline: max(clamp(1rem, 4vw, 2.5rem), calc((100% - 84rem) / 2 + 2.5rem));
+    border-bottom: 1px solid var(--line);
+    background: var(--ground);
+    box-shadow: inset 0 3px 0 var(--panel2);
+}
+
+.titulos2 {
+    margin-right: auto;
+    font-size: clamp(1.625rem, 4vw, 2rem);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.encabezado-usuario {
+    padding-right: 1.5rem;
+    border-right: 1px solid var(--line);
+    color: var(--cream);
+    font-size: .9375rem;
+    text-align: right;
+}
+
+.btn-salir {
+    flex: none;
+    border-color: var(--red);
+}
+
+.btn-salir:hover:not(:disabled) {
+    border-color: var(--red);
+    background: var(--red);
+}
+
+@media (max-width: 640px) {
+    .encabezado {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .titulos2 {
+        grid-column: 1 / -1;
+        padding-bottom: .75rem;
+        margin-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .encabezado-usuario {
+        padding-right: 0;
+        border-right: 0;
+        text-align: left;
+    }
+}
