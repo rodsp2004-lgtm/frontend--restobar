@@ -58,7 +58,7 @@ function Mozo() {
         const cargarMesas = async () => {
             try {
                 const resultado = await solicitarAPI(
-                    '/mesas', 'GET', null, token
+                    '/api/mesas', 'GET', null, token
                 );
 
                 setMesas(resultado);
@@ -74,7 +74,7 @@ function Mozo() {
         const cargarPlatos = async () => {
             try {
                 const resultado = await solicitarAPI(
-                    '/platos', 'GET', null, token
+                    '/api/platos', 'GET', null, token
                 );
 
                 setPlatos(resultado);
@@ -90,7 +90,7 @@ function Mozo() {
         const cargarPedidos = async () => {
             try {
                 const resultado = await solicitarAPI(
-                    '/pedidos', 'GET', null, token
+                    '/api/pedidos', 'GET', null, token
                 );
 
                 setPedidos(resultado);
@@ -112,7 +112,7 @@ function Mozo() {
 
             try {
                 const resultado = await solicitarAPI(
-                    '/pedidos', 'GET', null, token
+                    '/api/pedidos', 'GET', null, token
                 );
 
                 // Descartar respuestas antiguas si llegaron eventos posteriores
@@ -272,8 +272,8 @@ function Mozo() {
 
         try {
             const ruta = pedidoEditandoId
-                ? `/pedidos/${pedidoEditandoId}`
-                : '/pedidos';
+                ? `/api/pedidos/${pedidoEditandoId}`
+                : '/api/pedidos';
 
             const metodo = pedidoEditandoId ? 'PUT' : 'POST';
 
@@ -293,7 +293,7 @@ function Mozo() {
             setDetalle([]);
 
             const pedidosActualizados = await solicitarAPI(
-                '/pedidos', 'GET', null, token
+                '/api/pedidos', 'GET', null, token
             );
 
             setPedidos(pedidosActualizados);
@@ -330,7 +330,7 @@ function Mozo() {
 
         try {
             const resultado = await solicitarAPI(
-                `/pedidos/${pedido._id}`,
+                `/api/pedidos/${pedido._id}`,
                 'DELETE',
                 null,
                 token
@@ -339,7 +339,7 @@ function Mozo() {
             setMensaje(resultado.mensaje);
 
             const pedidosActualizados = await solicitarAPI(
-                '/pedidos', 'GET', null, token
+                '/api/pedidos', 'GET', null, token
             );
 
             setPedidos(pedidosActualizados);
@@ -377,7 +377,7 @@ function Mozo() {
 
         try {
             const resultado = await solicitarAPI(
-                `/pedidos/${pedido._id}/entregar`,
+                `/api/pedidos/${pedido._id}/entregar`,
                 'PATCH',
                 null,
                 token
@@ -386,7 +386,7 @@ function Mozo() {
             setMensaje(resultado.mensaje);
 
             const pedidosActualizados = await solicitarAPI(
-                '/pedidos', 'GET', null, token
+                '/api/pedidos', 'GET', null, token
             );
 
             setPedidos(pedidosActualizados);
