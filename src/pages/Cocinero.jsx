@@ -48,7 +48,7 @@ function Cocinero() {
         const cargarPedidos = async () => {
             try {
                 const resultado = await solicitarAPI(
-                    '/pedidos', 'GET', null, token
+                    '/api/pedidos', 'GET', null, token
                 );
 
                 setPedidos(resultado);
@@ -69,7 +69,7 @@ function Cocinero() {
 
             try {
                 const resultado = await solicitarAPI(
-                    '/pedidos', 'GET', null, token
+                    '/api/pedidos', 'GET', null, token
                 );
 
                 // Descartar respuestas antiguas si llegaron eventos posteriores
@@ -187,7 +187,7 @@ function Cocinero() {
 
         try {
             const resultado = await solicitarAPI(
-                `/pedidos/${pedido._id}/aceptar`,
+                `/api/pedidos/${pedido._id}/aceptar`,
                 'PATCH',
                 null,
                 token
@@ -214,7 +214,7 @@ function Cocinero() {
 
         try {
             const resultado = await solicitarAPI(
-                `/pedidos/${pedido._id}/finalizar-preparacion`,
+                `/api/pedidos/${pedido._id}/finalizar-preparacion`,
                 'PATCH',
                 null,
                 token
@@ -223,7 +223,7 @@ function Cocinero() {
             setMensaje(resultado.mensaje);
 
             const pedidosActualizados = await solicitarAPI(
-                '/pedidos', 'GET', null, token
+                '/api/pedidos', 'GET', null, token
             );
 
             setPedidos(pedidosActualizados);
