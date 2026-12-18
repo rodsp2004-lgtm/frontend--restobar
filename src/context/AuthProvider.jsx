@@ -63,7 +63,7 @@ function AuthProvider({ children }) {
     }, [token, usuario]);
 
     const iniciarSesion = async (nombreUsuario, password) => {
-        const resultado = await solicitarAPI('/auth/login', 'POST', {
+        const resultado = await solicitarAPI('/api/auth/login', 'POST', {
             usuario: nombreUsuario,
             password
         });
