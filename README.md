@@ -4,6 +4,18 @@ Aplicación web para gestionar los pedidos de un restobar. Ofrece un panel para 
 
 Proyecto desarrollado como **evaluación integral**. Este repositorio contiene el frontend; los datos los obtiene del backend, que tiene su propio README.
 
+##Credenciales para probar el sistema
+MOZOS:
+Usuario: cramirez
+Contraseña prueba4321
+
+Usuario: lgarcia
+Contraseña: prueba8765
+
+COCINERO:
+Usuario: mtorres
+Contraseña: prueba1234
+
 ## Contenido
 
 - [Para qué sirve](#para-qué-sirve)
