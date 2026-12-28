@@ -7,6 +7,7 @@ Proyecto desarrollado como **evaluación integral**. Este repositorio contiene e
 ## Credenciales para probar el sistema
 
 MOZOS:
+
 Usuario: cramirez
 Contraseña prueba4321
 
@@ -14,6 +15,7 @@ Usuario: lgarcia
 Contraseña: prueba8765
 
 COCINERO:
+
 Usuario: mtorres
 Contraseña: prueba1234
 
